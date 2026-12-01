@@ -1,0 +1,1064 @@
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>فلسفة الباك — النظرية والتجربة • العلم • الحقيقة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:ital,wght@0,400;0,700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0a0f1e;--panel:rgba(255,255,255,.045);--line:rgba(255,255,255,.1);--txt:#eef2fa;--mut:#9fb0cc;--gold:#f2b73c;--gold2:#ffd77a;--green:#34d399;--red:#f87171;--teal:#38bdf8;--violet:#a78bfa}
+html,body{margin:0;padding:0}
+body{font-family:'Cairo','Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;position:relative}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(900px 480px at 88% -8%,rgba(242,183,60,.09),transparent 60%),radial-gradient(800px 460px at -6% 108%,rgba(56,189,248,.07),transparent 60%),linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:auto,auto,46px 46px,46px 46px}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#fx span{position:absolute;bottom:-70px;font-weight:900;color:rgba(255,255,255,.05);animation:drift linear infinite}
+@keyframes drift{to{transform:translateY(-118vh) rotate(16deg)}}
+main{position:relative;z-index:1;padding-bottom:60px}
+.hidden{display:none!important}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 16px}
+.narrow{max-width:760px}
+#hud{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;padding:9px 12px;background:rgba(9,13,26,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.icon-btn{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--txt);cursor:pointer;transition:.15s;flex:none;padding:0}
+.icon-btn:hover{border-color:rgba(242,183,60,.55);color:var(--gold)}
+.icon-btn svg{width:19px;height:19px}
+#hud-mode{font-weight:800;font-size:14px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cdd8ee}
+.pill{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-weight:700;font-size:13.5px;position:relative}
+#hud-score-pill{position:relative}
+.hearts{display:flex;gap:3px;align-items:center}
+.hearts .h{color:var(--red);display:grid;place-items:center;width:20px;height:20px}
+.hearts .h svg{width:18px;height:18px}
+.hearts .h.lost{opacity:.16;filter:grayscale(1)}
+.hearts .h.hit{animation:hitPop .55s}
+@keyframes hitPop{0%{transform:scale(1)}40%{transform:scale(1.6)}100%{transform:scale(1)}}
+.fpts{position:absolute;top:-4px;inset-inline-end:10px;color:var(--gold2);font-weight:900;animation:rise 1.1s forwards;pointer-events:none;font-size:14px}
+@keyframes rise{to{transform:translateY(-28px);opacity:0}}
+.screen{display:none}
+.screen.active{display:block;animation:fadeUp .45s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.panel{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.start-hero{text-align:center;padding:30px 0 4px}
+.crest{opacity:.95;margin-bottom:4px}
+.title{font-size:clamp(34px,7vw,58px);font-weight:900;margin:8px 0 2px;line-height:1.2}
+.title em{font-style:normal;background:linear-gradient(120deg,#ffd77a,#f2b73c 55%,#e08f1f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{color:var(--gold2);font-weight:800;font-size:clamp(15px,3vw,20px);margin:2px 0}
+.tagline{color:var(--mut);max-width:600px;margin:10px auto 0;font-size:14.5px;line-height:1.9}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.mode-btn{display:flex;gap:14px;align-items:flex-start;text-align:right;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:16px;color:var(--txt);cursor:pointer;font-family:inherit;transition:.2s}
+.mode-btn:hover{transform:translateY(-3px);border-color:rgba(242,183,60,.55);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.mode-btn .mi{width:46px;height:46px;flex:none;border-radius:13px;display:grid;place-items:center;background:rgba(242,183,60,.12);color:var(--gold)}
+.mode-btn .mi svg{width:24px;height:24px}
+.mode-btn h3{margin:0 0 4px;font-size:17px;font-weight:800}
+.mode-btn p{margin:0;color:var(--mut);font-size:13px;line-height:1.8}
+.bests{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.start-foot{text-align:center;color:var(--mut);font-size:12.5px;margin-top:26px;line-height:2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,#ffd77a,#eaa92e);color:#231703;font-weight:800;border:none;padding:12px 22px;border-radius:14px;font-family:inherit;font-size:16px;cursor:pointer;box-shadow:0 6px 18px rgba(234,169,46,.25);transition:.15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.ghost{background:transparent;color:var(--txt);border:1.5px solid var(--line);box-shadow:none}
+.btn.small{padding:8px 14px;font-size:14px;border-radius:11px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn svg{width:18px;height:18px}
+.btn:focus-visible,.opt:focus-visible,.icon-btn:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.qcard{position:relative;margin-top:16px}
+.qtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.topic{background:rgba(242,183,60,.13);color:var(--gold2);border:1px solid rgba(242,183,60,.35);padding:3px 12px;border-radius:999px;font-weight:800;font-size:13px}
+.qcount{color:var(--mut);font-size:13.5px;font-weight:700;margin-inline-start:auto}
+.qtext{font-size:clamp(17.5px,3.4vw,22.5px);font-weight:800;line-height:1.9;margin:14px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:rgba(255,255,255,.04);border:1.5px solid var(--line);color:var(--txt);padding:13px 14px;border-radius:14px;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:.18s;line-height:1.7}
+.opt:hover{border-color:rgba(242,183,60,.5);background:rgba(242,183,60,.06);transform:translateY(-2px)}
+.opt .badge{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:9px;background:rgba(255,255,255,.07);font-weight:800;font-size:14px}
+.opt.correct{border-color:var(--green);background:rgba(52,211,153,.13)}
+.opt.correct .badge{background:var(--green);color:#05291a}
+.opt.wrong{border-color:var(--red);background:rgba(248,113,113,.13);animation:shake .4s}
+.opt.wrong .badge{background:var(--red);color:#2b0808}
+.opt.dim{opacity:.4}
+.opt.sel{border-color:var(--gold);background:rgba(242,183,60,.1)}
+.opts.locked .opt{pointer-events:none}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-4px)}}
+.qfoot{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.mini{color:var(--mut);font-size:12.5px;line-height:1.7}
+.ringwrap{position:relative;width:58px;height:58px;flex:none;margin-inline-start:auto}
+.ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5}
+.ring .bgc{stroke:rgba(255,255,255,.09)}
+.ring .fgc{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .25s linear,stroke .3s}
+.ringwrap.danger .fgc{stroke:var(--red)}
+.ringwrap.danger .rnum{color:var(--red)}
+.rnum{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:15px}
+.ringwrap.sm{width:46px;height:46px}
+.ringwrap.sm .rnum{font-size:12.5px}
+.feedback{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px;animation:slideUp .35s ease}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fb-head{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17.5px;flex-wrap:wrap}
+.fb-ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none}
+.fb-ico svg{width:18px;height:18px}
+.feedback.good .fb-ico{background:rgba(52,211,153,.15);color:var(--green)}
+.feedback.bad .fb-ico{background:rgba(248,113,113,.15);color:var(--red)}
+.fb-pts{margin-inline-start:auto;color:var(--gold);font-weight:900;font-size:18px}
+.fb-why{color:#c9d4ea;line-height:1.95;font-size:14.5px;margin:10px 0 0}
+.quote{margin-top:12px;background:rgba(242,183,60,.07);border:1px solid rgba(242,183,60,.25);border-radius:14px;padding:12px 14px}
+.qtag{display:inline-block;background:rgba(242,183,60,.2);color:var(--gold2);font-size:11.5px;font-weight:800;padding:2px 11px;border-radius:999px}
+.quote p{font-family:'Amiri',serif;font-size:17px;line-height:1.95;color:#ffe9bd;margin:8px 0 0}
+.worldbar{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.wb{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);font-size:13px;font-weight:800;color:var(--mut)}
+.wb svg{width:15px;height:15px}
+.wb.cur{border-color:var(--gold);color:var(--gold2);background:rgba(242,183,60,.1)}
+.wb.done{border-color:rgba(52,211,153,.5);color:var(--green)}
+.bridge{text-align:center;max-width:660px;margin:26px auto}
+.bridge .big{width:84px;height:84px;margin:0 auto 10px;border-radius:24px;display:grid;place-items:center;background:rgba(242,183,60,.1);color:var(--gold);animation:bob 3s ease-in-out infinite}
+.bridge .big svg{width:44px;height:44px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.kicker{color:var(--gold2);font-weight:800;letter-spacing:1px;font-size:13px}
+.bridge h2{font-size:clamp(24px,5vw,34px);margin:6px 0 10px}
+.bstory{color:#c6d2e8;line-height:2;margin:0 0 14px;font-size:15px}
+.blist{list-style:none;padding:0;margin:0 0 20px;display:inline-block;text-align:right}
+.blist li{padding:5px 0;color:#d7dfee;font-size:14.5px}
+.blist li svg{width:14px;height:14px;color:var(--gold);margin-inline-end:8px;vertical-align:-2px}
+.doc{position:relative;margin-top:16px}
+.stamp{position:absolute;top:-13px;inset-inline-end:20px;background:var(--red);color:#fff;font-weight:900;font-size:13px;padding:4px 14px;border-radius:8px;transform:rotate(5deg);box-shadow:0 6px 16px rgba(248,113,113,.35);animation:stampIn .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes stampIn{from{transform:rotate(5deg) scale(2.4);opacity:0}to{transform:rotate(5deg) scale(1);opacity:1}}
+.hunthead{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;justify-content:center}
+.notebook{margin-top:12px}
+.nb-item{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;background:rgba(255,255,255,.03)}
+.nb-item .bad-line{color:#ffb3b3;text-decoration:line-through;font-weight:700;font-size:14px;line-height:1.8}
+.nb-item .fix-line{color:var(--green);font-weight:700;font-size:14px;margin-top:4px;line-height:1.8}
+.nb-item .quote{margin-top:8px;padding:9px 12px}
+.nb-item .quote p{font-size:14.5px}
+.nb-ok{color:var(--green);font-weight:800;font-size:12px}
+.nb-no{color:var(--red);font-weight:800;font-size:12px}
+.examhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+.exam-timer{font-weight:900;font-size:19px;min-width:76px;text-align:center;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:7px 10px;font-variant-numeric:tabular-nums}
+.exam-timer.danger{color:var(--red);border-color:rgba(248,113,113,.55);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.palette{display:flex;gap:6px;flex-wrap:wrap;flex:1;justify-content:center}
+.pchip{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:13px;cursor:pointer;background:rgba(255,255,255,.04);color:var(--txt);font-family:inherit;transition:.15s;padding:0}
+.pchip.done{border-color:var(--teal);color:var(--teal)}
+.pchip.cur{background:var(--gold);border-color:var(--gold);color:#231703}
+.navrow{display:flex;gap:10px;margin-top:16px}
+.navrow .btn{flex:1}
+.endwrap{text-align:center;max-width:640px;margin:26px auto}
+.scorebig{font-size:clamp(46px,10vw,72px);font-weight:900;line-height:1}
+.gradeline{font-weight:800;font-size:17px;margin-top:6px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.trophy{width:92px;height:92px;margin:0 auto 8px;border-radius:26px;display:grid;place-items:center;background:rgba(242,183,60,.12);color:var(--gold);animation:bob 3s infinite}
+.trophy svg{width:48px;height:48px}
+.badges{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.badge-item{display:flex;align-items:center;gap:7px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4);color:var(--green);padding:6px 14px;border-radius:999px;font-weight:800;font-size:13.5px}
+.badge-item svg{width:15px;height:15px}
+.corr{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px;background:rgba(255,255,255,.03);text-align:right}
+.corr h4{margin:0 0 6px;font-size:15px;line-height:1.8}
+.corr .row{margin-top:8px;font-size:14px;line-height:1.9;display:flex;gap:8px;align-items:baseline}
+.tag{font-weight:800;flex:none;font-size:13px}
+.tag.ok{color:var(--green)}
+.tag.no{color:var(--red)}
+.tag.ev{color:var(--gold2)}
+.corr .quote{margin-top:10px;padding:9px 12px}
+.corr .quote p{font-size:14.5px}
+.tips{margin-top:18px;text-align:right}
+.tips ul{color:#c9d4ea;line-height:2;font-size:14px;padding-inline-start:20px;margin:8px 0 0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.fbtn{background:rgba(255,255,255,.04);border:1.5px solid var(--line);color:var(--txt);padding:7px 16px;border-radius:999px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;transition:.15s}
+.fbtn.on{background:var(--gold);color:#231703;border-color:var(--gold)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px;margin-top:16px}
+.fcard{height:230px;perspective:1100px;cursor:pointer}
+.finner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s}
+.fcard.flip .finner{transform:rotateY(180deg)}
+.fface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));padding:14px;display:flex;flex-direction:column}
+.fface.front{align-items:center;justify-content:center;gap:10px;text-align:center}
+.fface.front .cico{width:46px;height:46px;border-radius:13px;display:grid;place-items:center}
+.fface.front .cico svg{width:23px;height:23px}
+.fface.front h4{margin:0;font-size:16.5px}
+.fface.front small{color:var(--mut);font-size:12px}
+.fface.back{transform:rotateY(180deg);overflow:auto}
+.fface.back .ctag{align-self:flex-start;font-size:11px;font-weight:800;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.fface.back p{margin:0;font-size:13.2px;line-height:1.85;color:#dbe4f5}
+.fface.back .src{margin-top:8px;font-size:12.5px;color:var(--gold2);font-family:'Amiri',serif}
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(4,7,16,.74);backdrop-filter:blur(4px)}
+.modal.on{display:flex}
+.mcard{background:#101a30;border:1px solid var(--line);border-radius:20px;max-width:580px;width:100%;max-height:86vh;overflow:auto;padding:22px;animation:fadeUp .3s}
+.mcard h3{margin:0 0 12px;font-size:20px;display:flex;align-items:center;gap:10px}
+.mcard h3 svg{width:22px;height:22px;color:var(--gold)}
+.mcard p,.mcard li{color:#c9d4ea;line-height:1.95;font-size:14.5px}
+.mcard ul{padding-inline-start:20px;margin:6px 0}
+.mrow{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:#152142;border:1px solid var(--line);color:var(--txt);padding:10px 18px;border-radius:12px;font-weight:700;z-index:120;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.confetti{position:fixed;top:-24px;z-index:200;width:9px;height:14px;border-radius:3px;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(112vh) rotate(680deg)}}
+@media(max-width:640px){.panel{padding:16px;border-radius:16px}#hud-mode{display:none}.menu{grid-template-columns:1fr}.qtext{font-size:18px}.opt{font-size:15px}.ringwrap{width:48px;height:48px}.ringwrap .rnum{font-size:13px}.fcard{height:250px}.exam-timer{font-size:16px;min-width:66px}}
+</style>
+</head>
+<body>
+<div id="fx" aria-hidden="true"></div>
+<header id="hud" class="hidden">
+<button class="icon-btn" id="hud-home" data-ico="home" aria-label="الرئيسية"></button>
+<span id="hud-mode"></span>
+<span class="pill hidden" id="hud-hearts"><span class="hearts" id="hearts-box"></span></span>
+<span class="pill hidden" id="hud-streak"><span data-ico="bolt"></span><span id="streak-val">x0</span></span>
+<span class="pill hidden" id="hud-score-pill"><span data-ico="star"></span><span id="hud-score">0</span></span>
+<span class="pill hidden" id="hud-progress"><span id="prog-val"></span></span>
+<button class="icon-btn" id="hud-sound" aria-label="الصوت"></button>
+</header>
+<main>
+<section id="screen-start" class="screen active">
+<div class="wrap narrow">
+<div class="start-hero">
+<div class="crest">
+<svg width="62" height="62" viewBox="0 0 64 64" aria-hidden="true">
+<rect x="15" y="15" width="34" height="34" stroke="#f2b73c" fill="none" stroke-width="2.5"/>
+<rect x="15" y="15" width="34" height="34" transform="rotate(45 32 32)" stroke="#f2b73c" fill="none" stroke-width="2.5"/>
+<circle cx="32" cy="32" r="4.5" fill="#f2b73c"/>
+</svg>
+</div>
+<h1 class="title">فلسفة <em>الباك</em></h1>
+<p class="subtitle">النظرية والتجربة • العلم • الحقيقة</p>
+<p class="tagline">العلاقة بين النظرية والتجربة • طبيعة المعرفة العلمية • إشكالية الحقيقة — تعلّم، صحّح أخطاءك مستدلا بالدليل المناسب من نصوص الفلاسفة، ثم اجتز الامتحان المحاكى.</p>
+</div>
+<div class="menu">
+<button class="mode-btn" data-mode="adv">
+<span class="mi" data-ico="flask"></span>
+<span><h3>المغامرة: ثلاثة عوالم</h3><p>عالم النظرية والتجربة، عالم العلم، عالم الحقيقة. 15 سؤالا و3 قلوب و25 ثانية — وكل خطأ يُصحَّح بدليل.</p></span>
+</button>
+<button class="mode-btn" data-mode="hunt">
+<span class="mi" data-ico="search"></span>
+<span><h3>صائد الأخطاء</h3><p>عبارات تحوي أخطاء يقع فيها المترشحون عادة؛ اختر التصحيح الصحيح واستكشف «الدليل المناسب».</p></span>
+</button>
+<button class="mode-btn" data-mode="exam">
+<span class="mi" data-ico="paper"></span>
+<span><h3>الامتحان المحاكى</h3><p>10 أسئلة في 8 دقائق من علامة 20، ثم ورقة تصحيح مفصلة: جوابك، الجواب الصحيح، والدليل.</p></span>
+</button>
+<button class="mode-btn" data-mode="cards">
+<span class="mi" data-ico="cards"></span>
+<span><h3>بطاقات المفاهيم</h3><p>مراجعة سريعة: التعريفات، المواقف، الأركان، والأقوال المعتمدة في المقرر.</p></span>
+</button>
+</div>
+<div class="bests">
+<span class="pill"><span data-ico="flask"></span>أفضل مغامرة: <b id="best-adv">0</b></span>
+<span class="pill"><span data-ico="search"></span>أخطاء مصطادة: <b id="best-hunt">0</b></span>
+<span class="pill"><span data-ico="paper"></span>أفضل امتحان: <b id="best-exam">0</b>/20</span>
+</div>
+<div class="start-foot">
+<button class="btn ghost small" id="btn-help">كيف ألعب؟</button>
+<div>إعداد تفاعلي خاص بمقرر الفلسفة — السنة الثانية من سلك الباكالوريا (المملكة المغربية)</div>
+</div>
+</div>
+</section>
+
+<section id="screen-bridge" class="screen">
+<div class="wrap">
+<div class="bridge panel">
+<div class="big" id="bridge-ico"></div>
+<div class="kicker" id="bridge-kicker"></div>
+<h2 id="bridge-title"></h2>
+<p class="bstory" id="bridge-story"></p>
+<ul class="blist" id="bridge-bullets"></ul>
+<div><button class="btn" id="bridge-btn">انطلق</button></div>
+</div>
+</div>
+</section>
+
+<section id="screen-adv" class="screen">
+<div class="wrap">
+<div class="worldbar" id="worldbar"></div>
+<div class="qcard panel">
+<div class="qtop"><span class="topic" id="adv-topic"></span><span class="qcount" id="adv-count"></span></div>
+<h2 class="qtext" id="adv-q"></h2>
+<div class="opts" id="adv-opts"></div>
+<div class="qfoot" id="adv-foot">
+<div class="mini">أجب بسرعة: كل ثانية متبقية نقاط، وكل سلسلة صحيحة مضاعف!</div>
+<div class="ringwrap" id="adv-ringwrap">
+<svg class="ring" viewBox="0 0 60 60"><circle class="bgc" cx="30" cy="30" r="26"/><circle class="fgc" id="adv-fg" cx="30" cy="30" r="26" stroke-dasharray="163.36" stroke-dashoffset="0"/></svg>
+<span class="rnum" id="adv-num">25</span>
+</div>
+</div>
+<div class="feedback hidden" id="adv-fb">
+<div class="fb-head"><span class="fb-ico" id="adv-fb-ico"></span><span id="adv-fb-title"></span><span class="fb-pts" id="adv-fb-pts"></span></div>
+<p class="fb-why" id="adv-fb-why"></p>
+<div class="quote"><span class="qtag">الدليل المناسب</span><p id="adv-fb-quote"></p></div>
+<div style="margin-top:14px"><button class="btn" id="adv-next">متابعة</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="screen-hunt" class="screen">
+<div class="wrap">
+<div class="hunthead">
+<span class="pill"><span data-ico="target"></span><span id="hunt-prog">الخطأ 1 من 10</span></span>
+<span class="pill"><span data-ico="check"></span>مصطادة: <b id="hunt-caught">0</b></span>
+</div>
+<div id="hunt-play">
+<div class="doc panel">
+<div class="stamp">خطأ متسلل!</div>
+<div class="qtop"><span class="topic">عبارة مشبوهة</span></div>
+<h2 class="qtext" id="hunt-st"></h2>
+<p class="mini" style="margin:-8px 0 14px">اختر التصحيح الصحيح للعبارة:</p>
+<div class="opts" id="hunt-opts"></div>
+<div class="qfoot" id="hunt-foot">
+<div class="mini">خذ وقتك في التفكير… 40 ثانية</div>
+<div class="ringwrap sm" id="hunt-ringwrap">
+<svg class="ring" viewBox="0 0 60 60"><circle class="bgc" cx="30" cy="30" r="26"/><circle class="fgc" id="hunt-fg" cx="30" cy="30" r="26" stroke-dasharray="163.36" stroke-dashoffset="0"/></svg>
+<span class="rnum" id="hunt-num">40</span>
+</div>
+</div>
+<div class="feedback hidden" id="hunt-fb">
+<div class="fb-head"><span class="fb-ico" id="hunt-fb-ico"></span><span id="hunt-fb-title"></span></div>
+<p class="fb-why" id="hunt-fb-why"></p>
+<div class="quote"><span class="qtag">الدليل المناسب</span><p id="hunt-fb-quote"></p></div>
+<div style="margin-top:14px"><button class="btn" id="hunt-next">متابعة</button></div>
+</div>
+</div>
+</div>
+<div id="hunt-end" class="hidden">
+<div class="panel" style="margin-top:16px">
+<div class="endwrap" style="margin:6px auto">
+<div class="trophy" data-ico="search"></div>
+<div class="scorebig" id="hunt-final" style="font-size:clamp(38px,8vw,56px)">0/10</div>
+<div class="gradeline" id="hunt-grade"></div>
+<div class="stats"><span class="pill">النقاط: <b id="hunt-score-final">0</b></span></div>
+</div>
+<h3 style="margin:18px 0 0;font-size:17px">دفتر الأخطاء — راجعه قبل الامتحان:</h3>
+<div class="notebook" id="hunt-notebook"></div>
+<div class="mrow">
+<button class="btn ghost" id="hunt-home">الرئيسية</button>
+<button class="btn" id="hunt-again">صيد جديد</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="screen-exam" class="screen">
+<div class="wrap">
+<div class="examhead panel" style="padding:14px 16px">
+<span class="exam-timer" id="exam-timer">8:00</span>
+<span class="pill" id="exam-prog-pill">السؤال <b id="exam-prog">1</b>/10</span>
+<div class="palette" id="exam-palette"></div>
+<button class="btn small" id="exam-submit">سلّم التصحيح</button>
+</div>
+<div class="qcard panel">
+<div class="qtop"><span class="topic">امتحان محاكى — النظرية والتجرة • العلم • الحقيقة</span><span class="qcount">كل سؤال نقطتان</span></div>
+<h2 class="qtext" id="exam-q"></h2>
+<div class="opts" id="exam-opts"></div>
+<div class="navrow">
+<button class="btn ghost" id="exam-prev"><span data-ico="prev"></span>السابق</button>
+<button class="btn" id="exam-next">التالي<span data-ico="next"></span></button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="screen-examresult" class="screen">
+<div class="wrap">
+<div class="panel">
+<div class="endwrap" style="margin:4px auto 0">
+<div class="trophy" data-ico="paper"></div>
+<div class="scorebig" id="res-score">0/20</div>
+<div class="gradeline" id="res-grade"></div>
+<div class="stats" id="res-stats"></div>
+</div>
+<div class="tips">
+<b style="color:var(--gold2)">نصائح للامتحان الوطني:</b>
+<ul>
+<li>اربط كل موقف بفيلسوفه: باشلار/«تكوين العقل العلمي»، بوبر/«منطق البحث العلمي»، كون/«بنية الثورات العلمية»، ديكارت/«مقال عن المنهج»، نيتشه/«ما وراء الخير والشر».</li>
+<li>ميّز بدقة بين: القطيعة الإبستمولوجية والعقيدة، التزييف والتأكيد، الحقيقة المطابقة والحقيقة المنسجمة.</li>
+<li>في تصحيح الأخطاء استدل دائما بنص أو واقعة من فعل الفيلسوف نفسه — لا تكتفِ بالنفي.</li>
+<li>لا تُطل في سؤال أعسر؛ انتقل ثم عُد إليه قبل التسليم.</li>
+</ul>
+</div>
+<h3 style="margin:18px 0 0;font-size:17px">ورقة التصحيح المفصلة:</h3>
+<div id="res-corr"></div>
+<div class="mrow">
+<button class="btn ghost" id="res-home">الرئيسية</button>
+<button class="btn" id="res-again">امتحان جديد</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="screen-cards" class="screen">
+<div class="wrap">
+<div style="text-align:center;margin-top:6px">
+<h2 style="margin:0">بطاقات المفاهيم</h2>
+<p class="mini">انقر على البطاقة لقلبها وقراءة التعريف ومصدره</p>
+</div>
+<div class="filters" id="card-filters"></div>
+<div class="cgrid" id="cards-grid"></div>
+<div class="mrow" style="justify-content:center"><button class="btn ghost" id="cards-home">الرئيسية</button></div>
+</div>
+</section>
+
+<section id="screen-victory" class="screen">
+<div class="wrap"><div class="endwrap panel">
+<div class="trophy" data-ico="trophy"></div>
+<div class="kicker">عبرت العوالم الثلاثة!</div>
+<h2 style="margin:6px 0">من النظرية إلى الحقيقة</h2>
+<div class="scorebig" id="vic-score">0</div>
+<div class="gradeline" style="color:var(--gold2)">نقطة</div>
+<div class="stats" id="vic-stats"></div>
+<div class="badges" id="vic-badges"></div>
+<div class="mrow" style="justify-content:center">
+<button class="btn ghost" id="vic-home">الرئيسية</button>
+<button class="btn" id="vic-again">مغامرة جديدة</button>
+</div>
+</div></div>
+</section>
+
+<section id="screen-gameover" class="screen">
+<div class="wrap"><div class="endwrap panel">
+<div class="trophy" style="color:var(--red);background:rgba(248,113,113,.12)" data-ico="x"></div>
+<h2 style="margin:6px 0">نفدت القلوب الثلاثة</h2>
+<p class="bstory" id="go-msg"></p>
+<div class="quote" style="text-align:right"><span class="qtag">تذكير</span><p>«كل خطأ مُدرَك خطوة نحو الحقيقة» — راجع البطاقات ثم عُد أقوى.</p></div>
+<div class="stats"><span class="pill">نقاطك: <b id="go-score">0</b></span></div>
+<div class="mrow" style="justify-content:center">
+<button class="btn ghost" id="go-home">الرئيسية</button>
+<button class="btn" id="go-again">إعادة المحاولة</button>
+</div>
+</div></div>
+</section>
+</main>
+
+<div class="modal" id="modal-help">
+<div class="mcard">
+<h3><span data-ico="bulb"></span>كيف تلعب؟</h3>
+<ul>
+<li><b>المغامرة:</b> ثلاثة عوالم (النظرية والتجربة، العلم، الحقيقة)، في كل عالم 5 أسئلة و25 ثانية. لديك 3 قلوب؛ كل خطأ يكلفك قلبا لكنه يمنحك «تصحيحا بدليل». النقاط = السرعة + سلسلة الإجابات الصحيحة.</li>
+<li><b>صائد الأخطاء:</b> 10 عبارات تحوي أخطاء شائعة؛ اختر التصحيح الصحيح وتعرف «لماذا الخطأ؟» و«الدليل المناسب».</li>
+<li><b>الامتحان المحاكى:</b> 10 أسئلة في 8 دقائق، ثم ورقة تصحيح مفصلة بالدليل. العلامة من 20.</li>
+<li><b>بطاقات المفاهيم:</b> مراجعة سريعة قبل الامتحان؛ انقر للقلب.</li>
+</ul>
+<p><b style="color:var(--gold2)">ملاحظة منهجية:</b> النصوص الاستشهادية منقولة بتصرّف عن المراجع المعتمدة في المقرر: باشلار «تكوين العقل العلمي» و«العقل العلمي»، بوبر «منطق البحث العلمي»، كون «بنية الثورات العلمية»، ديكارت «مقال عن المنهج»، نيتشه «ما وراء الخير والشر».</p>
+<p class="mini">اختصارات لوحة المفاتيح: الأرقام 1-4 لاختيار الجواب، Enter للمتابعة.</p>
+<div class="mrow"><button class="btn" data-close="modal-help">فهمت</button></div>
+</div>
+</div>
+
+<div class="modal" id="modal-confirm">
+<div class="mcard" style="max-width:420px">
+<h3><span data-ico="target"></span>تنبيه</h3>
+<p id="cf-msg"></p>
+<div class="mrow">
+<button class="btn ghost" id="cf-no">تراجع</button>
+<button class="btn" id="cf-yes">نعم، متأكد</button>
+</div>
+</div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r}
+function pickN(arr,n){return shuffle(arr).slice(0,n)}
+function fmt(s){const m=Math.floor(s/60),ss=s%60;return m+':'+String(ss).padStart(2,'0')}
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,String(v))}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),2400)}
+
+const SW='viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+const ICONS={
+heart:`<svg ${SW}><path fill="currentColor" stroke="none" d="M12 21C10.4 19.7 4 15 4 9.9 4 7.2 6 5 8.5 5c1.5 0 2.8.8 3.5 2 .7-1.2 2-2 3.5-2C18 5 20 7.2 20 9.9 20 15 13.6 19.7 12 21z"/></svg>`,
+flask:`<svg ${SW}><path d="M10 2h4M10 2v6l-5 8.5A2.5 2.5 0 0 0 7.2 20h9.6a2.5 2.5 0 0 0 2.2-3.5L14 8V2M7.5 14h9"/></svg>`,
+cycle:`<svg ${SW}><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>`,
+compass:`<svg ${SW}><circle cx="12" cy="5" r="2"/><path d="M10.7 6.8 6 20M13.3 6.8 18 20M7.6 15.5h8.8"/></svg>`,
+trophy:`<svg ${SW}><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 5H4v1a3 3 0 0 0 3 3M17 5h3v1a3 3 0 0 1-3 3"/></svg>`,
+home:`<svg ${SW}><path d="M3 11.5 12 4l9 7.5M5.5 10.5V20h13v-9.5"/></svg>`,
+vol:`<svg ${SW}><path d="M11 5 6.5 9H3v6h3.5L11 19V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/></svg>`,
+volx:`<svg ${SW}><path d="M11 5 6.5 9H3v6h3.5L11 19V5z"/><path d="m16 9 5 6M21 9l-5 6"/></svg>`,
+check:`<svg ${SW}><path d="m4.5 12.5 5 5 10-11"/></svg>`,
+x:`<svg ${SW}><path d="M6 6l12 12M18 6 6 18"/></svg>`,
+next:`<svg ${SW}><path d="M19 12H5M11 6l-6 6 6 6"/></svg>`,
+prev:`<svg ${SW}><path d="M5 12h14M13 6l6 6-6 6"/></svg>`,
+search:`<svg ${SW}><circle cx="11" cy="11" r="7"/><path d="m21 21-4.2-4.2"/></svg>`,
+paper:`<svg ${SW}><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9.5 13h5M9.5 17h5"/></svg>`,
+cards:`<svg ${SW}><rect x="7" y="3" width="13" height="14" rx="2"/><rect x="4" y="7" width="13" height="14" rx="2"/></svg>`,
+bolt:`<svg ${SW}><path fill="currentColor" stroke="none" d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>`,
+star:`<svg ${SW}><path fill="currentColor" stroke="none" d="m12 2 2.9 6.2 6.6.8-4.9 4.6 1.3 6.6L12 16.9 6.1 20.2l1.3-6.6L2.5 9l6.6-.8L12 2z"/></svg>`,
+bulb:`<svg ${SW}><path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.7 10.7c.8.7 1.2 1.5 1.2 2.3h5c0-.8.4-1.6 1.2-2.3A6 6 0 0 0 12 3z"/></svg>`,
+target:`<svg ${SW}><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>`
+};
+function ico(n){return ICONS[n]||''}
+
+const Sound={
+ctx:null,muted:store.get('phil2_muted')==='1',
+ensure(){if(!this.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)try{this.ctx=new AC()}catch(e){}}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume()},
+tone(f,dur=0.15,type='sine',vol=0.2,delay=0,slide){if(this.muted)return;this.ensure();if(!this.ctx)return;const t0=this.ctx.currentTime+delay,o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(this.ctx.destination);o.start(t0);o.stop(t0+dur+.05)},
+correct(){this.tone(660,.12,'sine',.22);this.tone(880,.2,'sine',.22,.09)},
+wrong(){this.tone(220,.3,'sawtooth',.16,0,130)},
+click(){this.tone(430,.05,'triangle',.1)},
+flip(){this.tone(540,.07,'triangle',.09)},
+tick(){this.tone(900,.04,'square',.05)},
+win(){[523,659,784,1047].forEach((f,i)=>this.tone(f,.2,'triangle',.2,i*.13))},
+lose(){[392,330,262].forEach((f,i)=>this.tone(f,.28,'sawtooth',.13,i*.19))},
+timeup(){this.tone(300,.45,'sawtooth',.18,0,110)}
+};
+
+/* ================= DATA: WORLDS ================= */
+const WORLDS=[
+{
+name:'عالم النظرية والتجربة',short:'النظرية والتجربة',icon:'flask',
+story:'دخلتَ عالم العلاقة بين النظرية والتجربة: حيث تتصارع المذاهب بين من يرى أن التجربة تسبق النظرية، ومن يرى أن النظرية توجّه التجربة. هنا باشلار يقطع مع العقيدة، وكون يغيّر النسق.',
+bullets:['القطيعة الإبستمولوجية عند باشلار','النظرية تسبق الملاحظة عند كل من كون وبوبر','التجربة نظرية الحمل عند باشلار'],
+qs:[
+{kind:'mcq',q:'حسب غاستون باشلار، ما الذي يجب أن يتحقق قبل ممارسة العلم؟',o:['قطيعة مع المعرفة الحسية والعقيدة المسبقة','الاعتماد الكلي على الملاحظة المباشرة','رفض كل نظرية سابقة','تكرار التجارب دون تأمل'],c:0,why:'باشلار يرى أن العقل العلمي لا يولد من الملاحظة الخام بل من قطع مع العقيدة والمعرفة الحسية — القطيعة الإبستمولوجية شرط لتكوين العقل العلمي.',evidence:'باشلار، «تكوين العقل العلمي»: «القطيعة مع المعرفة الحسية الأولى شرط لازم لتأسيس العقل العلمي» (بتصرّف).'},
+{kind:'mcq',q:'ماذا يقصد باشلار بعبارة «التجربة نظرية الحمل»؟',o:['أن التجربة ليست محايدة بل تُوجَّه بنظرية مسبقة','أن التجربة لا تحتاج إلى أي تصور مسبق','أن النظرية تعيق التجربة دائما','أن التجربة تثبت كل النظريات'],c:0,why:'الخلط بين التجربة المحايدة والتجربة الموجهة شائع؛ باشلار يؤكد أن التجربة العلمية تُصمَّم في ضوء أسئلة ونظريات مسبقة.',evidence:'باشلار، «العقل العلمي»: «التجربة العلمية تجربة نظرية الحمل، أي أنها تُوجَّه بفرضيات وتصورات قبلية» (بتصرّف).'},
+{kind:'tf',st:'الملاحظة العلمية عملية محايدة خالية من أي تأثير نظري.',ok:false,why:'هذا خطأ شائع: الملاحظة عند باشلار وكون مشبعة بالنظرية؛ فلا نلاحظ إلا في ضوء إطار مفاهيمي.',evidence:'باشلار: «لا توجد ملاحظة بريئة» — كل ملاحظة تحمل في طياتها تصورات ونظريات توجهها (بتصرّف).'},
+{kind:'mcq',q:'حسب توماس كون، كيف تنتقل المعرفة العلمية من نسق إلى آخر؟',o:['عبر ثورات علمية تُغيّر البارادايم (النسق) السائد','بتراكم بسيط ومستمر دون قطائع','بفرض واحد لا يتغير أبدا','برفض كل المعرفة السابقة نهائيا'],c:0,why:'كون لا يرى العلم تراكما خطيا بل سلسلة من الثورات تُسقِط نسقا وتُثبِت آخر — البارادايم يتغير جذريا.',evidence:'كون، «بنية الثورات العلمية»: «التقدم العلمي يتم عبر ثورات تُغيّر النسق السائد (البارادايم) تغييرا جذريا» (بتصرّف).'},
+{kind:'mcq',q:'ما العلاقة بين النظرية والتجربة عند بوبر؟',o:['التجربة تختبر النظرية وتكشف إمكانية تزييفها','التجربة تؤكد النظرية نهائيا','النظرية لا علاقة لها بالتجربة','التجربة تلغي النظرية'],c:0,why:'بوبر يرى أن التجربة لا تؤكد النظرية بل تكشف إمكانية تزييفها — معيار العلم هو القابلية للتزييف لا التأكيد.',evidence:'بوبر، «منطق البحث العلمي»: «النظرية العلمية نظرية قابلة للتزييف؛ والتجربة هي التي تكشف إن كانت ستُزَيَّف أم ستصمد» (بتصرّف).'}
+]
+},
+{
+name:'عالم العلم',short:'العلم',icon:'cycle',
+story:'في عالم العلم، السؤال ليس «ما العلم؟» فحسب بل «ما الذي يميزه عن اللاعلم؟» بوبر يرسم حدود الفاصل، وكون يكشف البعد الاجتماعي، وديكارت يسنّ قواعد المنهج.',
+bullets:['معيار التزييف عند بوبر','البارادايم عند كون','قواعد المنهج الديكارتي'],
+qs:[
+{kind:'mcq',q:'ما معيار العلمية عند كارل بوبر؟',o:['قابلية النظرية للتزييف (القابلية للدحض)','إثبات النظرية بالتجربة قطعا','إجماع العلماء عليها','قدم النظرية وعمقها'],c:0,why:'بوبر يقلب المعيار التقليدي: العلم ليس ما يُؤكَّد بل ما يمكن دحضه؛ النظرية التي لا تقبل التزييف لاسcience.',evidence:'بوبر، «منطق البحث العلمي»: «معيار العلمية هو قابلية النظرية للتزييف — ما لا يمكن دحضه تجريبيا لا ينتمي إلى العلم» (بتصرّف).'},
+{kind:'mcq',q:'ما المقصود بـ«البارادايم» عند توماس كون؟',o:['النسق المفاهيمي والمنهجي السائد في فترة علمية معينة','قانون فيزيائي ثابت','تجربة مخبرية واحدة','رأي شخصي للعالم'],c:0,why:'البارادايم ليس قانونا ولا تجربة بل الإطار الشامل (نظريات + أدوات + معايير + معتقدات) الذي يتفق عليه المجتمع العلمي في حقبة.',evidence:'كون، «بنية الثورات العلمية»: «البارادايم هو مجموع الإنجازات المعترف بها عالميا والتي توفر لمشكلات عادية حلولا نموذجية» (بتصرّف).'},
+{kind:'tf',st:'العلم عند بوبر يتقدم بالتأكيد والتراكم المستمر.',ok:false,why:'بوبر يرى أن العلم يتقدم بالتزييف لا بالتأكيد: كل محاولة لتأكيد النظرية باءت بالفشل، لكن محاولة واحدة لدحضها كافية.',evidence:'بوبر: «لا عدد من التأكيدات يكفي لإثبات نظرية، لكن تجربة واحدة مضادة كافية لدحضها» (بتصرّف).'},
+{kind:'mcq',q:'ما الفرق بين العلم واللاعلم عند بوبر؟',o:['العلم قابل للتزييف، اللاعلم (كالastrologie) لا يقبل التزييف','العلم قديم واللاعلم حديث','العلم تجريبي واللاعلم نظري فقط','لا فرق بينهما'],c:0,why:'الخلط بين التجريبي والعلمي شائع؛ بوبر يميز: ما يقبل التزييف علم، وما لا يقبل (كالتنجيم أو التحليل الفرويدي) لاسcience.',evidence:'بوبر: التنجيم لا يقبل التزييف لأنه يفسر كل شيء ولا يُعرِّض نفسه لأي دحض — لذلك هو لاسcience (بتصرّف).'},
+{kind:'mcq',q:'العلم «نسق مفتوح» عند بوبر، وهذا يعني:',o:['أنه قابل للمراجعة والتعديل باستمرار','أنه ثابت لا يتغير','أنه لا يحتاج إلى برهان','أنه رأي شخصي'],c:0,why:'العلم نسق مفتوح لأنه يقبل النقد والمراجعة — كل نظرية مؤقتة قابلة للدحض؛ وهذا جوهر الروح العلمية عند بوبر.',evidence:'بوبر: «العلم لا يصل إلى يقين مطلق، بل يبقى مفتوحا على المراجعة الدائمة» — كل نظرية مؤقتة إلى أن تُدحَض (بتصرّف).'}
+]
+},
+{
+name:'عالم الحقيقة',short:'الحقيقة',icon:'compass',
+story:'في عالم الحقيقة، السؤال الأزلي: ما الحقيقة؟ هل هي مطابقة الفكر للواقع؟ أم انسجام الأفكار؟ أم ما ينفع؟ ديكارت يطلب اليقين، ونيتشه يشكك في الحقيقة ذاتها.',
+bullets:['الحقيقة مطابقة (أرسطو)','الحقيقة يقين عقلي (ديكارت)','الحقيقة وهم نافع (نيتشه)'],
+qs:[
+{kind:'mcq',q:'حسب التعريف الأرسطي، الحقيقة هي:',o:['مطابقة القول للفكر ومطابقة الفكر للواقع','انسجام الأفكار مع بعضها فقط','ما يجمع عليه الناس','ما ينفع في الحياة'],c:0,why:'التعريف الكلاسيكي للحقيقة عند أرسطو: أن تقول عن الموجود إنه موجود وعن عدم الموجود إنه غير موجود — مطابقة الفكر للواقع.',evidence:'أرسطو: «أن تقول عن الموجود إنه موجود وعن غير الموجود إنه غير موجود، هذا هو الحق» (الطائيطيقا، بتصرّف).'},
+{kind:'mcq',q:'ما الحقيقة عند ديكارت؟',o:['يقين عقلي واضح ومميز يدركه الحدس','ما تحسه الحواس مباشرة','رأي الأغلبية','ما يتفق عليه العلماء'],c:0,why:'ديكارت لا يثق بالحواس ولا بالأغلبية؛ الحقيقة عنده يقين عقلي مباشر يدركه العقل بوضوح وتمييز — قاعدة البداهة.',evidence:'ديكارت، «مقال عن المنهج»: «كل ما ندركه بوضوح وتمييز فهو حق» — الحقيقة يقين عقلي لا حسي (بتصرّف).'},
+{kind:'mcq',q:'ما موقف نيتشه من الحقيقة؟',o:['الحقيقة وهم مفيد للحياة، لا وجود لحقيقة مطلقة','الحقيقة يقين رياضي','الحقيقة ما يثبته العلم قطعا','الحقيقة مطابقة الفكر للواقع'],c:0,why:'نيتشه يقلب المفهوم التقليدي: لا حقائق مطلقة، بل أخطاء نسيَت أنها أخطاء — «الحقيقة وهم نسيَ نفسه».',evidence:'نيتشه، «ما وراء الخير والشر»: «الحقيقة؟ ما هي؟ — مجموعة من الاستعارات المتحركة التي نُسيَت أنها أوهام» (بتصرّف).'},
+{kind:'tf',st:'الحقيقة عند نيتشه مطلقة وثابتة لا تتغير.',ok:false,why:'عكس موقف نيتشه تماما: الحقيقة عنده نسبية، متعددة، مرتبطة بمنظور كل قوة — لا حقيقة واحدة بل حقائق متعددة.',evidence:'نيتشه: «لا توجد حقائق بل فقط تأويلات» — فالحقيقة مرتبطة بمنظور صاحبها وظروفه (بتصرّف).'},
+{kind:'mcq',q:'نظرية «انسجام الأفكار» في تعريف الحقيقة تعني:',o:['الحقيقة هي اتساق الأفكار مع بعضها دون تناقض','الحقيقة مطابقة القول للواقع الخارجي','الحقيقة ما يجمع عليه الناس','الحقيقة ما يثبته experiment'],c:0,why:'نظرية الانسجام (coherence) تختلف عن المطابقة: لا تقيس القول بالواقع بل تقيس اتساق القول مع منظومة الأفكار الأخرى.',evidence:'نظرية الانسجام (هيغل ورسل): «القضية صادقة إذا انسجمت مع منظومة القضايا الأخرى دون تناقض» — لا علاقة لها بالواقع الخارجي مباشرة.'}
+]
+}
+];
+
+/* ================= DATA: EXAM EXTRAS ================= */
+const EXTRAS=[
+{kind:'mcq',q:'القطيعة الإبستمولوجية عند باشلار تعني:',o:['قطع المعرفة العلمية مع المعرفة الحسية والعقيدة','قطع العلاقة بين النظرية والتجربة','رفض كل معرفة سابقة نهائيا','البدء من الصفر دون أي رصيد'],c:0,evidence:'باشلار، «تكوين العقل العلمي»: العلم لا يبدأ من الصفر بل من قطع مع العقيدة والمعرفة الحسية (بتصرّف).'},
+{kind:'mcq',q:'ما معنى «العقل العلمي» عند باشلار؟',o:['عقل يتكون عبر القطيعة مع العقيدة والمعرفة الحسية','عقل فطري لا يحتاج إلى تكوين','عقل يعتمد على الحدس فقط','عقل يرفض كل تجربة'],c:0,evidence:'باشلار: العقل العلمي ليس فطريا بل يتكوّن عبر قطيعة مع العقائد والمعرفة الحسية الأولى (بتصرّف).'},
+{kind:'tf',st:'التجربة عند باشلار عملية عفوية لا تحتاج إلى تحضير.',ok:false,evidence:'باشلار: التجربة العلمية «تجربة نظرية الحمل» — تُحضَّر وتُوجَّه بنظرية وفرضيات مسبقة (بتصرّف).'},
+{kind:'mcq',q:'الثورة العلمية عند كون تعني:',o:['تغيير جذري في النسق (البارادايم) السائد','تراكم معرفي بسيط','رفض كل العلوم السابقة','اكتشاف تجربة واحدة'],c:0,evidence:'كون، «بنية الثورات العلمية»: الثورة العلمية ليست تراكما بل تغيير جذري في البارادايم (بتصرّف).'},
+{kind:'mcq',q:'ما الفرق بين «العلم العادي» و«العلم الثوري» عند كون؟',o:['العلم العادي يعمل داخل النسق، والثوري يغيّر النسق','لا فرق بينهما','العلم العادي خاطئ والثوري صحيح','العلم العادي حديث والثوري قديم'],c:0,evidence:'كون: في مرحلة العلم العادي يحل العلماء ألغازا داخل البارادايم؛ أما في مرحلة الثورة فيُستبدل البارادايم بآخر (بتصرّف).'},
+{kind:'mcq',q:'مبدأ التزييف عند بوبر يعني أن:',o:['النظرية العلمية يجب أن تكون قابلة للدحض بالتجربة','النظرية يجب أن تُؤكَّد بالتجربة قطعا','النظرية لا تحتاج إلى اختبار','النظرية صحيحة دائما'],c:0,evidence:'بوبر: «النظرية العلمية هي التي يمكن أن تُكذَّب تجريبيا» — قابلية التزييف شرط الانتماء للعلم (بتصرّف).'},
+{kind:'tf',st:'التجربة عند بوبر تؤكد النظرية وتثبتها نهائيا.',ok:false,evidence:'بوبر: التجربة لا تؤكد النظرية بل تكشف إن كانت ستُزَيَّف أم ستصمد مؤقتا — التأكيد لا يكفي (بتصرّف).'},
+{kind:'mcq',q:'الحقيقة عند ديكارت ترتبط بـ:',o:['الوضوح والتمييز العقلي','التجربة الحسية المباشرة','إجماع الناس','التقليد'],c:0,evidence:'ديكارت: «كل ما ندركه بوضوح وتمييز فهو حق» — الحقيقة يقين عقلي لا حسي (بتصرّف).'},
+{kind:'mcq',q:'ما الفرق بين الحقيقة المطابقة والحقيقة الانسجامية؟',o:['المطابقة تقيس القول بالواقع، والانسجامية تقيس اتساق الأفكار','لا فرق بينهما','المطابقة حديثة والانسجامية قديمة','المطابقة علمية والانسجامية فلسفية فقط'],c:0,evidence:'المطابقة (أرسطو): صدق القول = مطابقته للواقع. الانسجام (هيغل/راسل): صدق القضية = انسجامها مع منظومة القضايا الأخرى.'},
+{kind:'mcq',q:'«لا توجد حقائق بل تأويلات» — هذه العبارة تعبر عن موقف:',o:['نيتشه النسبي من الحقيقة','ديكارت اليقيني','أرسطو الكلاسيكي','بوبر العلمي'],c:0,evidence:'نيتشه: «لا توجد حقائق بل فقط تأويلات» — لا حقيقة مطلقة بل حقائق متعددة مرتبطة بمنظور كل قوة (بتصرّف).'},
+{kind:'mcq',q:'ما طبيعة الحقيقة عند نيتشه؟',o:['وهم نسيَ نفسه — لا حقيقة مطلقة','يقين عقلي واضح','مطابقة الفكر للواقع','إجماع العقلاء'],c:0,evidence:'نيتشه: «الحقيقة؟ مجموعة استعارات نُسيَت أنها أوهام» — الحقيقة وهم مفيد لا حقيقة مطلقة (بتصرّف).'},
+{kind:'tf',st:'الحقيقة المطلقة موجودة ويمكن الوصول إليها عند نيتشه.',ok:false,evidence:'نيتشه ينكر وجود حقيقة مطلقة: «لا حقائق بل تأويلات» — كل حقيقة نسبية مرتبطة بمنظور (بتصرّف).'},
+{kind:'mcq',q:'الشك المنهجي عند ديكارت وسيلة للوصول إلى:',o:['يقين أول لا يتطرق إليه الشك (الكوجيتو)','اللاأدرية','الشك الدائم','رفض العقل'],c:0,evidence:'ديكارت: الشك أداة لا غاية — يهدم المعارف المشكوك فيها ليصل إلى يقين «أنا أفكر إذن أنا موجود» (بتصرّف).'},
+{kind:'mcq',q:'ما دور التجربة في تكوين المعرفة العلمية عند باشلار؟',o:['التجربة تُوجَّه بنظرية مسبقة وتكشف عن واقع لا تُدركه الملاحظة العفوية','التجربة لا دور لها','التجربة تكرار للملاحظة','التجربة تؤكد كل شيء'],c:0,evidence:'باشلار: التجربة «تجربة نظرية الحمل» — تُصمَّم في ضوء فرضيات وتكشف ما لا تدركه الملاحظة العفوية (بتصرّف).'},
+{kind:'mcq',q:'الحقيقة البراغماتية تعني:',o:['الحقيقة هي ما ينفع ويثبت فاعليته في التجربة','الحقيقة مطابقة للواقع','الحقيقة يقين عقلي','الحقيقة إجماع'],c:0,evidence:'البراغماتية (جيمس/بيرس): «الحقيقة هي ما ينجح في التجربة» — معيار الحقيقة هو النفع والفاعلية العملية (بتصرّف).'},
+{kind:'mcq',q:'ما الفرق بين «النسق» (البارادايم) و«اللا نسق» عند كون؟',o:['العلم يسير بنسق موحد يوجه البحث، واللا نسق حالة ما قبل العلمية','لا فرق','النسق قديم واللا نسق حديث','النسق خاطئ واللا نسق صحيح'],c:0,evidence:'كون: المرحلة ما قبل العلمية (اللا نسق) تتعدد فيها المدارس؛ أما النضج العلمي فيتحقق بظهور بارادايم موحد (بتصرّف).'}
+];
+
+/* ================= DATA: ERROR HUNTER ================= */
+const HUNT=[
+{wrong:'التجربة العلمية عملية محايدة لا تتأثر بأي نظرية مسبقة.',o:['التجربة العلمية تجربة نظرية الحمل — تُوجَّه بنظرية وفرضيات مسبقة','التجربة لا تحتاج إلى أي تحضير','التجربة تؤكد كل النظريات'],c:0,why:'الحياد المطلق في التجربة وهم؛ باشلار يؤكد أن التجربة تُصمَّم في ضوء أسئلة ونظريات مسبقة.',evidence:'باشلار، «العقل العلمي»: «التجربة العلمية تجربة نظرية الحمل» — لا تجربة بريئة (بتصرّف).'},
+{wrong:'العلم يتقدم بالتراكم البسيط والمستمر دون قطائع.',o:['العلم يتقدم بقطائع وثورات تُغيّر النسق السائد','العلم يتوقف عند حد معين','العلم يتراجع دائما'],c:0,why:'الخلط بين التراكم والثورة شائع؛ كون يرى أن العلم يتقدم بثورات تُسقِط بارادايم وتُثبِت آخر.',evidence:'كون، «بنية الثورات العلمية»: التقدم العلمي يتم عبر ثورات تُغيّر النسق جذريا — ليس تراكما خطيا (بتصرّف).'},
+{wrong:'معيار العلمية عند بوبر هو تأكيد النظرية بالتجربة.',o:['معيار العلمية هو قابلية النظرية للتزييف (الدحض)','معيار العلمية هو إجماع العلماء','معيار العلمية هو قدم النظرية'],c:0,why:'بوبر يقلب المعيار: العلم ليس ما يُؤكَّد بل ما يمكن دحضه — التأكيد لا يكفي، والتزييف هو المعيار.',evidence:'بوبر، «منطق البحث العلمي»: «لا عدد من التأكيدات يكفي لإثبات نظرية، لكن تجربة واحدة مضادة كافية لدحضها» (بتصرّف).'},
+{wrong:'الحقيقة المطلقة موجودة ويمكن الوصول إليها عند نيتشه.',o:['لا توجد حقائق مطلقة عند نيتشه — الحقيقة وهم نسيَ نفسه','الحقيقة المطلقة موجودة عند نيتشه','الحقيقة رياضية بحتة'],c:0,why:'نيتشه ينكر الحقيقة المطلقة: «لا توجد حقائق بل تأويلات» — كل حقيقة نسبية مرتبطة بمنظور.',evidence:'نيتشه: «الحقيقة؟ مجموعة استعارات متحركة نُسيَت أنها أوهام» — لا حقيقة مطلقة (بتصرّف).'},
+{wrong:'الملاحظة العلمية عملية عفوية لا تحتاج إلى أي تأهيل.',o:['الملاحظة العلمية تتطلب قطيعة مع الملاحظة العفوية وتأهيلا منهجيا','الملاحظة لا تحتاج إلى أي تحضير','الملاحظة هي العلم كله'],c:0,why:'الملاحظة العلمية ليست عفوية؛ باشلار يشترط القطيعة مع الملاحظة الحسية الأولى وتأهيلا منهجيا.',evidence:'باشلار: «الملاحظة العلمية ملاحظة مُؤَطَّرة بنظرية» — لا ملاحظة بريئة (بتصرّف).'},
+{wrong:'البارادايم عند كون هو قانون فيزيائي ثابت.',o:['البارادايم هو النسق المفاهيمي والمنهجي السائد في فترة علمية','البارادايم تجربة واحدة','البارادايم رأي شخصي'],c:0,why:'البارادايم ليس قانونا بل الإطار الشامل (نظريات+أدوات+معايير+معتقدات) الذي يتفق عليه المجتمع العلمي.',evidence:'كون: «البارادايم مجموع الإنجازات المعترف بها عالميا والتي توفر حلولا نموذجية لمشكلات عادية» (بتصرّف).'},
+{wrong:'الحقيقة عند ديكارت هي ما تحسه الحواس مباشرة.',o:['الحقيقة يقين عقلي واضح ومميز يدركه الحدس لا الحواس','الحقيقة ما يراه الإنسان بعينيه','الحقيقة إجماع الناس'],c:0,why:'ديكارت لا يثق بالحواس — الحقيقة عنده يقين عقلي مباشر يدركه العقل بوضوح وتمييز.',evidence:'ديكارت، «تأملات»: «الحواس تخدع أحيانا، والعقل وحده يدرك الحقيقة بوضوح» (بتصرّف).'},
+{wrong:'التجربة عند بوبر تؤكد النظرية وتثبتها قطعا.',o:['التجربة تكشف إمكانية تزييف النظرية ولا تؤكدها قطعا','التجربة تلغي النظرية','التجربة لا علاقة لها بالنظرية'],c:0,why:'بوبر يرى أن التجربة لا تؤكد بل تكشف قابلية التزييف — التأكيد المطلق مستحيل.',evidence:'بوبر: «التجربة لا تثبت النظرية بل تختبر مقاومتها لمحاولات الدحض» (بتصرّف).'},
+{wrong:'العلم العادي عند كون هو مرحلة الثورات والتغيير الجذري.',o:['العلم العادي يعمل داخل النسق السائد ويحل ألغازا دون تغيير البارادايم','العلم العادي يرفض كل نسق','العلم العادي هو العلم الثوري'],c:0,why:'الخلط بين العلم العادي والثوري خطأ: العادي يحل ألغازا داخل البارادايم، والثوري يغيّره.',evidence:'كون: في العلم العادي يحل العلماء ألغازا داخل النسق؛ أما في الثورة فيُستبدل النسق بآخر (بتصرّف).'},
+{wrong:'الحقيقة الانسجامية تقيس صدق القول بمطابقته للواقع الخارجي.',o:['الحقيقة الانسجامية تقيس اتساق الأفكار مع بعضها دون الرجوع للواقع الخارجي','الحقيقة الانسجامية مطابقة للواقع','الحقيقة الانسجامية إجماع'],c:0,why:'الخلط بين المطابقة والانسجام: الأولى تقيس القول بالواقع، والثانية تقيس اتساق الأفكار مع بعضها.',evidence:'نظرية الانسجام: «القضية صادقة إذا انسجمت مع منظومة القضايا الأخرى دون تناقض» — لا علاقة مباشرة بالواقع (بتصرّف).'}
+];
+
+/* ================= DATA: CARDS ================= */
+const CARDS=[
+{t:'القطيعة الإبستمولوجية',cat:'th',d:'قطع المعرفة العلمية مع المعرفة الحسية والعقيدة المسبقة؛ شرط لتكوين العقل العلمي. العقل العلمي لا يولد من الملاحظة الخام بل من تجاوزها.',src:'باشلار — «تكوين العقل العلمي»'},
+{t:'التجربة نظرية الحمل',cat:'th',d:'التجربة العلمية ليست محايدة بل تُوجَّه بنظرية وفرضيات مسبقة؛ تُصمَّم في ضوء أسئلة وتكشف ما لا تدركه الملاحظة العفوية.',src:'باشلار — «العقل العلمي»'},
+{t:'العقل العلمي',cat:'th',d:'عقل يتكوّن عبر القطيعة مع العقيدة والمعرفة الحسية؛ ليس فطريا بل مكتسب عبر تكوين منهجي يقطع مع العفوية.',src:'باشلار — «تكوين العقل العلمي»'},
+{t:'معيار التزييف',cat:'sc',d:'النظرية العلمية هي القابلة للدحض بالتجربة؛ ما لا يمكن تزييفه لا ينتمي إلى العلم. التأكيد لا يكفي، والتزييف هو المعيار.',src:'بوبر — «منطق البحث العلمي»'},
+{t:'البارادايم (النسق)',cat:'sc',d:'مجموع الإنجازات المعترف بها عالميا التي توفر حلولا نموذجية لمشكلات عادية — يشمل النظريات والأدوات والمعايير والمعتقدات المشتركة.',src:'كون — «بنية الثورات العلمية»'},
+{t:'الثورة العلمية',cat:'sc',d:'تغيير جذري في النسق (البارادايم) السائد؛ ليست تراكما بل قطيعة تُسقِط نسقا وتُثبِت آخر. تنتقل من علم عادي إلى علم ثوري.',src:'كون — «بنية الثورات العلمية»'},
+{t:'العلم العادي',cat:'sc',d:'المرحلة التي يعمل فيها العلماء داخل النسق السائد ويحلون ألغازا دون تغيير البارادايم — مرحلة استقرار نسبي.',src:'كون — «بنية الثورات العلمية»'},
+{t:'الحقيقة مطابقة',cat:'tr',d:'التعريف الكلاسيكي (أرسطو): صدق القول = مطابقته للواقع. أن تقول عن الموجود إنه موجود وعن غير الموجود إنه غير موجود.',src:'أرسطو — «الطائيطيقا»'},
+{t:'الحقيقة انسجام',cat:'tr',d:'صدق القضية = انسجامها مع منظومة القضايا الأخرى دون تناقض — لا علاقة مباشرة بالواقع الخارجي بل بالاتساق الداخلي.',src:'هيغل / راسل'},
+{t:'الحقيقة يقين عقلي',cat:'tr',d:'الحقيقة عند ديكارت: ما ندركه بوضوح وتمييز — يقين عقلي مباشر يدركه الحدس، لا الحواس. قاعدة البداهة.',src:'ديكارت — «مقال عن المنهج»'},
+{t:'الحقيقة وهم (نيتشه)',cat:'tr',d:'لا حقائق مطلقة — الحقيقة مجموعة استعارات متحركة نُسيَت أنها أوهام. لا توجد حقائق بل تأويلات متعددة مرتبطة بمنظور كل قوة.',src:'نيتشه — «ما وراء الخير والشر»'},
+{t:'الحقيقة البراغماتية',cat:'tr',d:'الحقيقة هي ما ينفع ويثبت فاعليته في التجربة — معيار الحقيقة هو النفع والنجاعة العملية لا المطابقة للواقع.',src:'جيمس / بيرس — البراغماتية'},
+{t:'الشك المنهجي',cat:'tr',d:'شك إرادي مؤقت لإسقاط المعارف غير اليقينة، أداة لا غاية، ينتهي إلى يقين الكوجيتو: «أنا أفكر إذن أنا موجود».',src:'ديكارت — «مقال عن المنهج»'},
+{t:'النظرية تسبق الملاحظة',cat:'th',d:'عند باشلار وكون وبوبر: الملاحظة والتجربة تُوجَّهان بنظرية وفرضيات مسبقة — لا ملاحظة بريئة ولا تجربة محايدة.',src:'باشلار / كون / بوبر'},
+{t:'قابلية التزييف vs التأكيد',cat:'sc',d:'لا عدد من التأكيدات يكفي لإثبات نظرية، لكن تجربة واحدة مضادة كافية لدحضها — العلم يتقدم بالدحض لا بالتأكيد.',src:'بوبر — «منطق البحث العلمي»'}
+];
+const CATS={th:{n:'النظرية والتجربة',c:'#f2b73c',i:'flask'},sc:{n:'العلم',c:'#38bdf8',i:'cycle'},tr:{n:'الحقيقة',c:'#a78bfa',i:'compass'}};
+
+/* ================= SCREENS / HUD ================= */
+let MODE=null;
+function show(id,mode){
+$$('.screen').forEach(s=>s.classList.remove('active'));
+$('#'+id).classList.add('active');
+window.scrollTo({top:0});
+const hud=$('#hud');hud.classList.toggle('hidden',!mode);
+$('#hud-hearts').classList.toggle('hidden',mode!=='adv');
+$('#hud-streak').classList.toggle('hidden',mode!=='adv');
+$('#hud-score-pill').classList.toggle('hidden',!(mode==='adv'||mode==='hunt'));
+$('#hud-progress').classList.toggle('hidden',!(mode==='adv'||mode==='hunt'||mode==='exam'));
+MODE=mode;
+}
+function setMode(t){$('#hud-mode').textContent=t}
+function setProg(t){$('#prog-val').textContent=t}
+function setScore(v){$('#hud-score').textContent=v}
+function setStreak(v){$('#streak-val').textContent='x'+v}
+function floatPts(txt){const p=$('#hud-score-pill');const s=document.createElement('span');s.className='fpts';s.textContent=txt;p.appendChild(s);setTimeout(()=>s.remove(),1150)}
+function renderHearts(hitIdx){
+$('#hearts-box').innerHTML=[0,1,2].map(i=>`<span class="h ${i<Adv.hearts?'':'lost'} ${i===hitIdx?'hit':''}">${ico('heart')}</span>`).join('');
+}
+function goHome(){clearQTimer();clearETimer();show('screen-start',null);renderBests()}
+let cfYes=null;
+function confirmBox(msg,onYes){$('#cf-msg').textContent=msg;cfYes=onYes;$('#modal-confirm').classList.add('on')}
+function confetti(n){
+const colors=['#f2b73c','#ffd77a','#34d399','#38bdf8','#a78bfa','#f87171','#ffffff'];
+for(let i=0;i<n;i++){
+const d=document.createElement('div');d.className='confetti';
+d.style.left=(Math.random()*100)+'%';
+d.style.background=colors[Math.floor(Math.random()*colors.length)];
+d.style.animationDuration=(2.2+Math.random()*1.8)+'s';
+d.style.animationDelay=(Math.random()*.7)+'s';
+d.style.width=(6+Math.random()*7)+'px';
+document.body.appendChild(d);setTimeout(()=>d.remove(),5200);
+}
+}
+
+/* ================= TIMERS ================= */
+let qTimer=null,eTimer=null;
+function clearQTimer(){if(qTimer){clearInterval(qTimer);qTimer=null}}
+function clearETimer(){if(eTimer){clearInterval(eTimer);eTimer=null}}
+function startQTimer(sec,onStep,onEnd){
+clearQTimer();let left=sec*10;const total=sec*10;
+onStep(left,total);
+qTimer=setInterval(()=>{left--;onStep(left,total);if(left<=0){clearQTimer();onEnd()}},100);
+}
+const RING_C=163.36;
+function ringSet(wrap,fg,num,left,total){
+fg.style.strokeDashoffset=RING_C*(1-left/total);
+num.textContent=Math.ceil(left/10);
+wrap.classList.toggle('danger',left<=50);
+}
+
+/* ================= OPTIONS RENDER ================= */
+function getCorrect(item){return item.kind==='tf'?(item.ok?0:1):item.c}
+function optData(item){
+if(item.kind==='tf')return[{t:'صواب',k:0},{t:'خطأ',k:1}];
+return shuffle(item.o.map((t,i)=>({t,k:i})));
+}
+function renderOpts(container,item,onPick){
+const list=optData(item);const letters=['أ','ب','ج','د'];
+container.innerHTML='';container.classList.remove('locked');
+list.forEach((o,i)=>{
+const b=document.createElement('button');b.className='opt';b.type='button';
+b.innerHTML=`<span class="badge">${letters[i]}</span><span>${o.t}</span>`;
+b.onclick=()=>onPick(i);container.appendChild(b);
+});
+return{list,correctIdx:list.findIndex(x=>x.k===getCorrect(item))};
+}
+function markOpts(container,map,picked){
+[...container.children].forEach((b,i)=>{
+if(i===map.correctIdx)b.classList.add('correct');
+else if(picked!==null&&i===picked)b.classList.add('wrong');
+else b.classList.add('dim');
+});
+container.classList.add('locked');
+}
+
+/* ================= ADVENTURE ================= */
+let Adv={};
+function advStart(){
+Adv={wi:0,qi:0,hearts:3,score:0,streak:0,best:0,right:0,total:0,locked:false,dead:false,map:null,item:null,lastWhole:-1,timeLeft:0};
+setScore(0);setStreak(0);renderHearts();
+show('screen-bridge','adv');bridgeRender(0,true);
+}
+function bridgeRender(i,first){
+const w=WORLDS[i];
+$('#bridge-ico').innerHTML=ico(w.icon);
+$('#bridge-kicker').textContent=first?'المرحلة الأولى من ثلاث':'المرحلة التالية';
+$('#bridge-title').textContent=w.name;
+$('#bridge-story').textContent=w.story;
+$('#bridge-bullets').innerHTML=w.bullets.map(b=>`<li>${ico('check')}${b}</li>`).join('');
+$('#bridge-btn').textContent=first?'ابدأ المرحلة الأولى':'انطلق إلى '+w.short;
+$('#bridge-btn').onclick=()=>{Sound.click();show('screen-adv','adv');setMode(w.name);advLoad()};
+}
+function worldbarRender(){
+$('#worldbar').innerHTML=WORLDS.map((w,i)=>{
+const cls=i<Adv.wi?'done':i===Adv.wi?'cur':'';
+return `<div class="wb ${cls}">${ico(w.icon)}<span>${w.short}</span></div>`;
+}).join('');
+}
+function advLoad(){
+const w=WORLDS[Adv.wi],item=w.qs[Adv.qi];
+Adv.item=item;Adv.locked=false;Adv.lastWhole=-1;
+worldbarRender();
+$('#adv-topic').textContent=w.name;
+$('#adv-count').textContent=`السؤال ${Adv.wi*5+Adv.qi+1} من 15`;
+$('#adv-q').textContent=item.kind==='tf'?`أصوب أم أخطئ؟ «${item.st}»`:item.q;
+Adv.map=renderOpts($('#adv-opts'),item,advAnswer);
+$('#adv-fb').classList.add('hidden');$('#adv-foot').classList.remove('hidden');
+setProg(`سؤال ${Adv.wi*5+Adv.qi+1} / 15`);
+const wrap=$('#adv-ringwrap'),fg=$('#adv-fg'),num=$('#adv-num');
+startQTimer(25,(left,total)=>{
+ringSet(wrap,fg,num,left,total);
+Adv.timeLeft=left/10;
+const whole=Math.ceil(left/10);
+if(whole!==Adv.lastWhole){Adv.lastWhole=whole;if(whole<=5&&whole>0)Sound.tick()}
+},advTimeout);
+}
+function advAnswer(picked){
+if(Adv.locked)return;Adv.locked=true;clearQTimer();
+const item=Adv.item,right=picked===Adv.map.correctIdx;
+markOpts($('#adv-opts'),Adv.map,picked);
+const fb=$('#adv-fb');fb.classList.remove('hidden','good','bad');
+$('#adv-foot').classList.add('hidden');
+Adv.total++;
+if(right){
+Adv.right++;Adv.streak++;Adv.best=Math.max(Adv.best,Adv.streak);
+const pts=100+Math.round(Adv.timeLeft*4)+(Adv.streak-1)*10;
+Adv.score+=pts;setScore(Adv.score);floatPts('+'+pts);setStreak(Adv.streak);
+Sound.correct();
+fb.classList.add('good');
+$('#adv-fb-ico').innerHTML=ico('check');
+$('#adv-fb-title').textContent='إجابة موفقة!';
+$('#adv-fb-pts').textContent='+'+pts;
+$('#adv-fb-why').textContent='أصبت: استدللت كما يستدلّ الفيلسوف على موقفه.';
+$('#adv-next').textContent='متابعة';
+}else{
+Adv.streak=0;setStreak(0);Sound.wrong();
+Adv.hearts--;renderHearts(Adv.hearts);
+if(Adv.hearts<=0)Adv.dead=true;
+fb.classList.add('bad');
+$('#adv-fb-ico').innerHTML=ico('x');
+$('#adv-fb-title').textContent='تصحيح الخطأ';
+$('#adv-fb-pts').textContent='';
+$('#adv-fb-why').textContent=item.why;
+$('#adv-next').textContent=Adv.dead?'النتيجة النهائية':'متابعة — احذر تكرار الخطأ';
+}
+$('#adv-fb-quote').textContent=item.evidence;
+}
+function advTimeout(){
+if(Adv.locked)return;Adv.locked=true;
+const item=Adv.item;
+markOpts($('#adv-opts'),Adv.map,null);
+Sound.timeup();
+const fb=$('#adv-fb');fb.classList.remove('hidden','good');fb.classList.add('bad');
+$('#adv-foot').classList.add('hidden');
+Adv.total++;Adv.streak=0;setStreak(0);
+Adv.hearts--;renderHearts(Adv.hearts);if(Adv.hearts<=0)Adv.dead=true;
+$('#adv-fb-ico').innerHTML=ico('x');
+$('#adv-fb-title').textContent='انتهى الوقت!';
+$('#adv-fb-pts').textContent='';
+$('#adv-fb-why').textContent='التمهل في الامتحان مكلف؛ لكن فوائد الخطأ تفوق خسارة قلب واحد ما دمت تستدل على التصحيح.';
+$('#adv-fb-quote').textContent=item.evidence;
+$('#adv-next').textContent=Adv.dead?'النتيجة النهائية':'متابعة';
+}
+function advNext(){
+Sound.click();
+if(Adv.dead){advFail();return}
+Adv.qi++;
+if(Adv.qi<WORLDS[Adv.wi].qs.length){advLoad()}
+else{
+Adv.wi++;
+if(Adv.wi<WORLDS.length){show('screen-bridge','adv');bridgeRender(Adv.wi,false)}
+else advVictory();
+}
+}
+function advVictory(){
+clearQTimer();Sound.win();confetti(120);
+const acc=Adv.total?Math.round(100*Adv.right/Adv.total):0;
+$('#vic-score').textContent=Adv.score;
+$('#vic-stats').innerHTML=
+`<span class="pill">الدقة: <b>${acc}%</b></span>`+
+`<span class="pill">أطول سلسلة: <b>${Adv.best}</b></span>`+
+`<span class="pill">أجوبة صحيحة: <b>${Adv.right}/${Adv.total}</b></span>`;
+let badges='';
+if(acc>=80)badges+=`<span class="badge-item">${ico('star')}دقة الفيلسوف</span>`;
+if(Adv.best>=5)badges+=`<span class="badge-item">${ico('bolt')}سلسلة العقل العلمي</span>`;
+if(Adv.right===Adv.total&&Adv.total>0)badges+=`<span class="badge-item">${ico('check')}يقين ديكارتي</span>`;
+$('#vic-badges').innerHTML=badges||`<span class="badge-item">${ico('flask')}عبرت العوالم</span>`;
+const best=+(store.get('phil2_best_adv')||0);
+if(Adv.score>best){store.set('phil2_best_adv',Adv.score);toast('رقم قياسي جديد في المغامرة!')}
+show('screen-victory',null);
+}
+function advFail(){
+clearQTimer();Sound.lose();
+$('#go-score').textContent=Adv.score;
+const w=WORLDS[Math.min(Adv.wi,2)];
+$('#go-msg').textContent=`توقفت عند ${w.name}. لا بأس: العلم يبدأ من الخطأ المُدرَك — راجع بطاقات المفاهيم ثم عُد أقوى.`;
+show('screen-gameover',null);
+}
+
+/* ================= ERROR HUNTER ================= */
+let Hunt={};
+function huntStart(){
+Hunt={idx:0,caught:0,score:0,res:[],locked:false,map:null,item:null,lastWhole:-1,timeLeft:0};
+$('#hunt-play').classList.remove('hidden');$('#hunt-end').classList.add('hidden');
+show('screen-hunt','hunt');setMode('صائد الأخطاء');setScore(0);
+$('#hunt-caught').textContent='0';huntLoad();
+}
+function huntLoad(){
+const item=HUNT[Hunt.idx];Hunt.item=item;Hunt.locked=false;Hunt.lastWhole=-1;
+$('#hunt-prog').textContent=`الخطأ ${Hunt.idx+1} من ${HUNT.length}`;
+$('#hunt-st').textContent=`«${item.wrong}»`;
+Hunt.map=renderOpts($('#hunt-opts'),item,huntAnswer);
+$('#hunt-fb').classList.add('hidden');$('#hunt-foot').classList.remove('hidden');
+const wrap=$('#hunt-ringwrap'),fg=$('#hunt-fg'),num=$('#hunt-num');
+startQTimer(40,(left,total)=>{
+ringSet(wrap,fg,num,left,total);Hunt.timeLeft=left/10;
+const whole=Math.ceil(left/10);
+if(whole!==Hunt.lastWhole){Hunt.lastWhole=whole;if(whole<=5&&whole>0)Sound.tick()}
+},huntTimeout);
+}
+function huntAnswer(picked){
+if(Hunt.locked)return;Hunt.locked=true;clearQTimer();
+const item=HUNT[Hunt.idx],right=picked===Hunt.map.correctIdx;
+markOpts($('#hunt-opts'),Hunt.map,picked);
+const fb=$('#hunt-fb');fb.classList.remove('hidden','good','bad');
+$('#hunt-foot').classList.add('hidden');
+Hunt.res.push(right);
+if(right){
+Hunt.caught++;Hunt.score+=25+Math.round(Hunt.timeLeft);
+$('#hunt-caught').textContent=Hunt.caught;setScore(Hunt.score);Sound.correct();
+fb.classList.add('good');$('#hunt-fb-ico').innerHTML=ico('check');
+$('#hunt-fb-title').textContent='خطأ أصطدته! التصحيح في محله';
+$('#hunt-fb-why').textContent='أصبت في تحديد التصحيح الصحيح.';
+}else{
+Sound.wrong();fb.classList.add('bad');$('#hunt-fb-ico').innerHTML=ico('x');
+$('#hunt-fb-title').textContent='لا! التصحيح الذي اخترته خاطئ';
+$('#hunt-fb-why').textContent=item.why;
+}
+$('#hunt-fb-quote').textContent=item.evidence;
+$('#hunt-next').textContent=Hunt.idx===HUNT.length-1?'عرض دفتر الأخطاء':'متابعة';
+}
+function huntTimeout(){
+if(Hunt.locked)return;Hunt.locked=true;
+const item=HUNT[Hunt.idx];
+markOpts($('#hunt-opts'),Hunt.map,null);
+Sound.timeup();
+const fb=$('#hunt-fb');fb.classList.remove('hidden','good');fb.classList.add('bad');
+$('#hunt-foot').classList.add('hidden');
+Hunt.res.push(false);
+$('#hunt-fb-ico').innerHTML=ico('x');
+$('#hunt-fb-title').textContent='انتهى الوقت — أفلت منك الخطأ!';
+$('#hunt-fb-why').textContent=item.why;
+$('#hunt-fb-quote').textContent=item.evidence;
+$('#hunt-next').textContent=Hunt.idx===HUNT.length-1?'عرض دفتر الأخطاء':'متابعة';
+}
+function huntNext(){
+Sound.click();Hunt.idx++;
+if(Hunt.idx<HUNT.length)huntLoad();else huntEnd();
+}
+function huntEnd(){
+clearQTimer();
+$('#hunt-play').classList.add('hidden');$('#hunt-end').classList.remove('hidden');
+$('#hunt-final').textContent=Hunt.caught+'/'+HUNT.length;
+$('#hunt-score-final').textContent=Hunt.score;
+$('#hunt-grade').textContent=Hunt.caught>=8?'حاسة نقدية ممتازة!':Hunt.caught>=5?'جيد — راجع دفتر الأخطاء أدناه':'راجع البطاقات ثم كرر الصيد';
+$('#hunt-notebook').innerHTML=HUNT.map((it,i)=>
+`<div class="nb-item">
+<div><span class="${Hunt.res[i]?'nb-ok':'nb-no'}">${Hunt.res[i]?'✓ أصطدته':'✗ أفلت منك'}</span></div>
+<div class="bad-line">الخطأ: «${it.wrong}»</div>
+<div class="fix-line">التصحيح: ${it.o[it.c]}</div>
+<div class="quote"><span class="qtag">الدليل المناسب</span><p>${it.evidence}</p></div>
+</div>`).join('');
+if(Hunt.caught>=8){Sound.win();confetti(90)}
+const best=+(store.get('phil2_best_hunt')||0);
+if(Hunt.caught>best){store.set('phil2_best_hunt',Hunt.caught);toast('رقم قياسي جديد في صيد الأخطاء!')}
+setScore(Hunt.score);setProg(`انتهى الصيد`);
+}
+
+/* ================= EXAM ================= */
+const POOL=[...WORLDS.flatMap(w=>w.qs),...EXTRAS];
+let Exam={};
+function examStart(){
+clearETimer();
+Exam={qs:[],answers:[],idx:0,left:480,submitted:false};
+Exam.qs=pickN(POOL,10).map(it=>{
+const base=it.kind==='tf'
+?{kind:'tf',q:`أصوب أم أخطئ؟ «${it.st}»`,o:['صواب','خطأ'],c:it.ok?0:1,evidence:it.evidence,why:it.why||''}
+:{kind:'mcq',q:it.q,o:it.o,c:it.c,evidence:it.evidence,why:it.why||''};
+base.dopts=shuffle(base.o.map((t,i)=>({t,k:i})));
+return base;
+});
+Exam.answers=Array(10).fill(null);
+show('screen-exam','exam');setMode('الامتحان المحاكى — النظرية والتجربة • العلم • الحقيقة');
+setProg('سؤال 1 / 10');examRender();examPalette();
+const tEl=$('#exam-timer');tEl.classList.remove('danger');tEl.textContent=fmt(Exam.left);
+Sound.click();toast('بالتوفيق! أجب عن الكل ثم سلّم');
+eTimer=setInterval(()=>{
+Exam.left--;
+tEl.textContent=fmt(Math.max(0,Exam.left));
+tEl.classList.toggle('danger',Exam.left<=60);
+if(Exam.left<=10&&Exam.left>0)Sound.tick();
+if(Exam.left<=0){clearETimer();Sound.timeup();toast('انتهى الوقت — تم التسليم آليا');examSubmit(false)}
+},1000);
+}
+function examPalette(){
+$('#exam-palette').innerHTML=Exam.qs.map((_,i)=>
+`<button class="pchip ${i===Exam.idx?'cur':Exam.answers[i]!=null?'done':''}" data-i="${i}">${i+1}</button>`).join('');
+$$('#exam-palette .pchip').forEach(c=>c.onclick=()=>{Sound.click();Exam.idx=+c.dataset.i;examRender();examPalette()});
+}
+function examRender(){
+const it=Exam.qs[Exam.idx];
+$('#exam-q').textContent=it.q;
+setProg(`سؤال ${Exam.idx+1} / 10`);
+const letters=['أ','ب','ج','د'];
+const box=$('#exam-opts');box.innerHTML='';
+it.dopts.forEach((o,i)=>{
+const b=document.createElement('button');b.className='opt'+(Exam.answers[Exam.idx]===i?' sel':'');b.type='button';
+b.innerHTML=`<span class="badge">${letters[i]}</span><span>${o.t}</span>`;
+b.onclick=()=>{Exam.answers[Exam.idx]=i;Sound.click();examRender();examPalette()};
+box.appendChild(b);
+});
+$('#exam-prev').disabled=Exam.idx===0;
+const last=Exam.idx===9;
+$('#exam-next').innerHTML=last?'سلّم التصحيح <span>'+ico('check')+'</span>':'التالي <span>'+ico('next')+'</span>';
+}
+function examNext(){
+Sound.click();
+if(Exam.idx===9){examSubmit(true);return}
+Exam.idx++;examRender();examPalette();
+}
+function examPrev(){if(Exam.idx>0){Sound.click();Exam.idx--;examRender();examPalette()}}
+function examSubmit(manual){
+if(Exam.submitted)return;
+const un=Exam.answers.filter(a=>a==null).length;
+if(manual&&un>0){confirmBox(`لديك ${un} أسئلة بدون جواب. هل تريد تسليم الورقة؟`,()=>examSubmit(false));return}
+Exam.submitted=true;clearETimer();
+let correct=0;
+const rows=Exam.qs.map((it,i)=>{
+const pick=Exam.answers[i];
+const ok=pick!=null&&it.dopts[pick].k===it.c;
+if(ok)correct++;
+return{it,pick,ok,n:i+1};
+});
+const score=correct*2,used=480-Exam.left;
+$('#res-score').textContent=score+'/20';
+let grade,color;
+if(score>=18){grade='ممتاز — أنت جاهز للامتحان الوطني';color='var(--green)'}
+else if(score>=14){grade='جيد جدا — ضبط الأساسيات، راجع التفاصيل';color='var(--teal)'}
+else if(score>=10){grade='جيد — عِش بطاقات المفاهيم ثم أعد المحاولة';color='var(--gold2)'}
+else{grade='تحتاج مراجعة جدية — ابدأ بالمغامرة وصائد الأخطاء';color='var(--red)'}
+$('#res-grade').textContent=grade;$('#res-grade').style.color=color;
+$('#res-score').style.color=color;
+$('#res-stats').innerHTML=
+`<span class="pill">أجوبة صحيحة: <b>${correct}/10</b></span>`+
+`<span class="pill">الوقت المستعمل: <b>${fmt(used)}</b></span>`+
+`<span class="pill">الدقة: <b>${Math.round(correct*10)}%</b></span>`;
+$('#res-corr').innerHTML=rows.map(r=>{
+const mine=r.pick!=null?r.it.dopts[r.pick].t:'لم تُجب';
+const good=r.it.dopts.find(d=>d.k===r.it.c).t;
+return `<div class="corr">
+<h4>${r.n}. ${r.it.q}</h4>
+<div class="row"><span class="tag ${r.ok?'ok':'no'}">جوابك:</span><span style="${r.ok?'color:var(--green)':'color:#ffb3b3'}">${mine}</span></div>
+${r.ok?'':`<div class="row"><span class="tag ok">الصحيح:</span><span style="color:var(--green)">${good}</span></div>`}
+${!r.ok&&r.it.why?`<div class="row"><span class="tag no">تنبيه:</span><span>${r.it.why}</span></div>`:''}
+<div class="quote"><span class="qtag">الدليل المناسب</span><p>${r.it.evidence}</p></div>
+</div>`;
+}).join('');
+if(score>=16){Sound.win();confetti(110)}else if(score>=10){Sound.correct()}else{Sound.lose()}
+const best=+(store.get('phil2_best_exam')||0);
+if(score>best){store.set('phil2_best_exam',score);toast('أفضل علامة لك في الامتحان المحاكى!')}
+show('screen-examresult',null);
+}
+
+/* ================= CARDS ================= */
+let cardFilter='all';
+function cardsRender(){
+const fs=[['all','الكل'],['th','النظرية والتجربة'],['sc','العلم'],['tr','الحقيقة']];
+$('#card-filters').innerHTML=fs.map(f=>`<button class="fbtn ${cardFilter===f[0]?'on':''}" data-f="${f[0]}">${f[1]}</button>`).join('');
+$$('#card-filters .fbtn').forEach(b=>b.onclick=()=>{Sound.click();cardFilter=b.dataset.f;cardsRender()});
+const list=CARDS.filter(c=>cardFilter==='all'||c.cat===cardFilter);
+$('#cards-grid').innerHTML=list.map((c,i)=>{
+const cat=CATS[c.cat];
+return `<div class="fcard" data-i="${i}">
+<div class="finner">
+<div class="fface front" style="border-top:3px solid ${cat.c}">
+<span class="cico" style="background:${cat.c}22;color:${cat.c}">${ico(cat.i)}</span>
+<h4>${c.t}</h4><small>انقر للقلب</small>
+</div>
+<div class="fface back">
+<span class="ctag" style="background:${cat.c}22;color:${cat.c}">${cat.n}</span>
+<p>${c.d}</p><div class="src">— ${c.src}</div>
+</div>
+</div></div>`;
+}).join('');
+$$('#cards-grid .fcard').forEach(el=>el.onclick=()=>{Sound.flip();el.classList.toggle('flip')});
+}
+
+/* ================= BESTS / FX / BOOT ================= */
+function renderBests(){
+$('#best-adv').textContent=store.get('phil2_best_adv')||0;
+$('#best-hunt').textContent=store.get('phil2_best_hunt')||0;
+$('#best-exam').textContent=store.get('phil2_best_exam')||0;
+}
+function buildFx(){
+const chars='مجعقهنبدسلكريةوظطعلمحقيقةنظريةتجربة'.split('');
+const box=$('#fx');
+for(let i=0;i<16;i++){
+const s=document.createElement('span');
+s.textContent=chars[Math.floor(Math.random()*chars.length)];
+s.style.left=(3+Math.random()*94)+'%';
+s.style.fontSize=(26+Math.random()*46)+'px';
+s.style.animationDuration=(28+Math.random()*34)+'s';
+s.style.animationDelay=(-Math.random()*40)+'s';
+box.appendChild(s);
+}
+}
+function updateSoundIcon(){$('#hud-sound').innerHTML=ico(Sound.muted?'volx':'vol')}
+function init(){
+$$('[data-ico]').forEach(e=>{e.innerHTML=ico(e.dataset.ico)});
+buildFx();renderBests();updateSoundIcon();
+$$('.mode-btn').forEach(b=>b.onclick=()=>{
+Sound.ensure();Sound.click();
+const m=b.dataset.mode;
+if(m==='adv')advStart();
+else if(m==='hunt')huntStart();
+else if(m==='exam')examStart();
+else if(m==='cards'){cardFilter='all';cardsRender();show('screen-cards',null)}
+});
+$('#hud-home').onclick=()=>{
+Sound.click();
+if(MODE==='exam'&&!Exam.submitted){confirmBox('مغادرة الامتحان ستُفقد إجاباتك. هل أنت متأكد؟',goHome);return}
+goHome();
+};
+$('#hud-sound').onclick=()=>{Sound.muted=!Sound.muted;store.set('phil2_muted',Sound.muted?'1':'0');updateSoundIcon();if(!Sound.muted)Sound.click()};
+$('#btn-help').onclick=()=>{Sound.click();$('#modal-help').classList.add('on')};
+$$('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).classList.remove('on'));
+$('#adv-next').onclick=advNext;
+$('#hunt-next').onclick=huntNext;
+$('#hunt-again').onclick=huntStart;
+$('#hunt-home').onclick=goHome;
+$('#exam-prev').onclick=examPrev;
+$('#exam-next').onclick=examNext;
+$('#exam-submit').onclick=()=>examSubmit(true);
+$('#res-again').onclick=examStart;
+$('#res-home').onclick=goHome;
+$('#cards-home').onclick=goHome;
+$('#vic-again').onclick=advStart;
+$('#vic-home').onclick=goHome;
+$('#go-again').onclick=advStart;
+$('#go-home').onclick=goHome;
+$('#cf-yes').onclick=()=>{$('#modal-confirm').classList.remove('on');if(cfYes)cfYes()};
+$('#cf-no').onclick=()=>$('#modal-confirm').classList.remove('on');
+document.addEventListener('keydown',e=>{
+const advOn=$('#screen-adv').classList.contains('active');
+const huntOn=$('#screen-hunt').classList.contains('active');
+if(advOn&&!Adv.locked&&['1','2','3','4'].includes(e.key)){
+const btns=$('#adv-opts').children;const i=+e.key-1;
+if(btns[i])btns[i].click();
+}else if(e.key==='Enter'){
+if(advOn&&!$('#adv-fb').classList.contains('hidden'))advNext();
+else if(huntOn&&!$('#hunt-fb').classList.contains('hidden'))huntNext();
+}
+});
+}
+init();
+</script>
+</body>
+</html>
